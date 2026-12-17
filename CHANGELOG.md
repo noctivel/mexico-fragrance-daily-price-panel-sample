@@ -1,5 +1,9 @@
 # Changelog
 
+## v2026.12.2 (2026-12-16)
+
+- The data dictionary gives `first_observation_date`, `last_observation_date` and `days_observed` the type `string`, and `sample.parquet` stores `days_observed` as text, like the other two: in this sample the three are left blank. In v2026.12.1 the dictionary gave the types of the full file (`date` and `int32`) and `sample.parquet` typed `days_observed` as an integer. The rows and the aggregates are unchanged.
+
 ## v2026.12.1 (2026-12-16)
 
 - In this open sample the store is not shown: the `store` column reads `Named in the full file` in every row. The full file has the store of each row.

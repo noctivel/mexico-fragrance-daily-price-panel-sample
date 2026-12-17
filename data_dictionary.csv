@@ -21,9 +21,9 @@ concentration,string,"Concentration as classified by the collection software fro
 gender,string,"Target gender: men, women or unisex, from the store's field or, when empty, from words in the product name or category. Empty when neither says.",91.51
 size_ml,double,Bottle size in milliliters as parsed from the store's data (ounces converted by the collection software). Empty when not stated.,73.75
 gtin14,string,"Barcode (GTIN) in 14-digit form: the digits the store publishes (8, 12, 13 or 14 of them), left-padded with zeros to 14, only when the check digit is valid. One store publishes its codes without the check digit: for its rows Noctivel computes it and appends it (flag_gtin14_check_digit_added). Use it to match the same product across stores.",22.01
-first_observation_date,date,First day (UTC) with a row for this product in panel. Empty in this sample; the full file has it.,100
-last_observation_date,date,Last day (UTC) with a row for this product in panel. Empty in this sample; the full file has it.,100
-days_observed,int32,Number of rows of this product in panel: days on which it was observed at this store. Empty in this sample; the full file has it.,100
+first_observation_date,string,First day (UTC) with a row for this product in panel. Empty in this sample; the full file has it.,100
+last_observation_date,string,Last day (UTC) with a row for this product in panel. Empty in this sample; the full file has it.,100
+days_observed,string,Number of rows of this product in panel: days on which it was observed at this store. Empty in this sample; the full file has it.,100
 flag_tester,int8,"1 if the store marks the item as a tester, or the product name says tester or probador.",100
 flag_gift_set,int8,"1 if the product name or category suggests a gift set, kit or multipack.",100
 flag_sample_or_mini,int8,"1 if the product name suggests a sample, decant, vial, mini or travel size.",100

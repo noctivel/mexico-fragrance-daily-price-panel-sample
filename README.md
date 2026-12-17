@@ -29,7 +29,7 @@ Coverage is uneven: 14 of the 15 stores end before December 7, 2026.
 - A common group of 15,000 rows is drawn once from the 2,661,653 eligible rows. Its size is 10 % of the 2,661,653 rows of the file, up to a maximum of 15,000 rows.
 - Stratified by store (15 strata in the file, 15 of them in the group): half of the rows follow each stratum's share of the file and half are split equally across strata, so small strata are over-represented (the smallest stratum with rows holds 505 in the group). Within a stratum rows are drawn at random with the fixed seed 2612147.
 - Each channel publishes a different 13,500 of the 15,000 rows of the group (90 %), with a product identifier of its own, drawn at random. No row was invented; the edits are listed under «Stores in this sample».
-- `sample.parquet` holds the same rows as `sample.csv`, typed (numbers as numbers; codes, dates and identifiers as text).
+- `sample.parquet` holds the same rows as `sample.csv`, typed (numbers as numbers; codes, dates, identifiers and the three columns left blank as text).
 
 ## Stores in this sample
 
@@ -88,4 +88,4 @@ Noctivel grants you a free, non-exclusive license to download this sample and us
 
 ## Citation
 
-Noctivel (2026). Mexico fragrance daily price panel, 15 stores: sample and aggregates. Version v2026.12.1.
+Noctivel (2026). Mexico fragrance daily price panel, 15 stores: sample and aggregates. Version v2026.12.2.
