@@ -1,0 +1,42 @@
+column,data_type,description,non_null_pct_full_file
+id,string,"Product identifier of this copy, made by Noctivel. It joins the rows of this copy to each other (a product keeps one identifier across its days) and differs from the identifier of the same product in any other copy or in the full dataset. It is not the store's product code and cannot be turned back into a web address.",100
+store,string,"Store the row comes from. This sample does not say it: every row reads 'Named in the full file', and the full file names the store of each row. The price is the one that store published online on the row's date. Noctivel has no license or agreement with any store, and no store endorses this dataset.",100
+observation_date,date,"Day on which Noctivel's software observed the product at this store at least once: the UTC date of the observation (Mexico City is 6 hours behind UTC, so what was observed there after 18:00 carries the next date). A day without any observation has no row.",100
+price,double,"Price the store showed at the last observation of the day, in Mexican pesos, as published (an offer price, not a completed sale). Empty when that observation carried no usable price (flag_no_price).",100
+price_min,double,"Lowest usable price the store showed for this product on that day, over all the day's observations. Empty when none of them carried a usable price.",100
+price_max,double,"Highest usable price the store showed for this product on that day, over all the day's observations. Empty when none of them carried a usable price.",100
+list_price,double,"Regular or 'before' price the store showed next to the price at the last observation of the day, when it showed one.",66.79
+currency,string,"Currency of the row's prices, as recorded at the last observation of the day. Always MXN in this file.",100
+availability,string,"Availability recorded by the collection software at the last observation of the day: in_stock, out_of_stock, preorder, backorder or discontinued. Empty when the store's data did not say.",82.64
+observations,int32,"Number of times the collection software observed this product at this store on that day. price, list_price, currency and availability come from the last of them.",100
+flag_no_price,int8,1 if the last observation of the day carries no usable price (price is empty).,100
+flag_price_low,int8,1 if price is below 50 MXN.,100
+flag_price_high,int8,"1 if price is above 60,000 MXN.",100
+flag_list_below_price,int8,1 if list_price is lower than price.,100
+flag_price_removed,int8,"1 if a price or list price the store showed for this product on that day had 10 or more digits before the decimal point. Such a value is not a credible price and was removed: left empty and kept out of price_min and price_max (if it was the price of the last observation of the day, flag_no_price is 1 too).",100
+flag_delisted,int8,1 if the collection software had marked the product as no longer listed at the last observation of the day.,100
+brand,string,"Brand as the store lists it (spacing cleaned). Empty when the store gave none or the collection software stored a placeholder such as 'Unknown' (flag_brand_missing). In this sample, a store's own label reads 'Store private label', and a brand that held the name of the store selling a product of another brand is empty; a brand left empty for this reason does not carry flag_brand_missing (it stays 0).",95.41
+line,string,"Product line derived by Noctivel from the store's product name: brand, concentration, size, gender and sales words removed by fixed rules. A short label of at most 80 characters: a longer derived value is cut at the last whole word within the first 80 (flag_line_truncated). Not normalized across stores; to match stores use gtin14 first. In this sample, the line of a product of a store's own label is empty, and the fixed text that one store adds to its product names is removed.",96.71
+concentration,string,"Concentration as classified by the collection software from the store's data: parfum, extrait, elixir, edp, edt, edc, eau_fraiche or other. Empty when not identified.",88.59
+gender,string,"Target gender: men, women or unisex, from the store's field or, when empty, from words in the product name or category. Empty when neither says.",91.51
+size_ml,double,Bottle size in milliliters as parsed from the store's data (ounces converted by the collection software). Empty when not stated.,73.75
+gtin14,string,"Barcode (GTIN) in 14-digit form: the digits the store publishes (8, 12, 13 or 14 of them), left-padded with zeros to 14, only when the check digit is valid. One store publishes its codes without the check digit: for its rows Noctivel computes it and appends it (flag_gtin14_check_digit_added). Use it to match the same product across stores.",22.01
+first_observation_date,date,First day (UTC) with a row for this product in panel. Empty in this sample; the full file has it.,100
+last_observation_date,date,Last day (UTC) with a row for this product in panel. Empty in this sample; the full file has it.,100
+days_observed,int32,Number of rows of this product in panel: days on which it was observed at this store. Empty in this sample; the full file has it.,100
+flag_tester,int8,"1 if the store marks the item as a tester, or the product name says tester or probador.",100
+flag_gift_set,int8,"1 if the product name or category suggests a gift set, kit or multipack.",100
+flag_sample_or_mini,int8,"1 if the product name suggests a sample, decant, vial, mini or travel size.",100
+flag_dupe,int8,"1 if the product name presents it as inspired by, a version of, or a 'type' of another fragrance.",100
+flag_body_product,int8,"1 if the product name suggests a body or ancillary format (body mist, lotion, deodorant, shower gel, soap, balm and similar).",100
+flag_home_fragrance,int8,"1 if the product name says it is a home, car or pet scent product (candle, diffuser, room or car spray, incense and similar), not a perfume to wear. Some stores list these in their fragrance sections.",100
+flag_accessory,int8,"1 if the product name describes an empty or refillable bottle or atomizer (the container is named before any perfume, and no concentration such as eau de parfum is named): probably an accessory, not a fragrance.",100
+flag_unboxed,int8,"1 if the store marks the item as unboxed, or the product name says so.",100
+flag_no_size,int8,1 if size_ml is empty.,100
+flag_size_anomaly,int8,"1 if size_ml is below 1 or above 1,000 ml.",100
+flag_barcode_not_gtin,int8,"1 if the store's barcode field held a value that is not a barcode (not 8, 12, 13 or 14 digits, or equal to the store's own product code without a valid check digit); gtin14 is then empty.",100
+flag_barcode_check_digit,int8,"1 if the store's code has a barcode length but its check digit does not validate, or (at the store that publishes codes without it) it is too short or too long to compute one; gtin14 is then empty.",100
+flag_gtin14_check_digit_added,int8,1 if gtin14 carries a check digit computed by Noctivel because the store publishes the code without it.,100
+flag_barcode_shared,int8,1 if the same gtin14 appears on more than one row of the same store.,100
+flag_brand_missing,int8,"1 if brand is empty. In this sample, also 0 where the brand was left empty because it held the name of the store selling a product of another brand.",100
+flag_line_truncated,int8,1 if the derived product line was longer than 80 characters and was cut at the last whole word within the first 80.,100
